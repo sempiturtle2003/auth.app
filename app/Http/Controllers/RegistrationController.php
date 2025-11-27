@@ -30,6 +30,6 @@ class RegistrationController extends Controller
             'password' => Hash::make($request->password)
         ]);
 
-        dd($user);
+        return redirect()->route('login')->with('status', 'Registration successful, you can log in now');
     }
 }

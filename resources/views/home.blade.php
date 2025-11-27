@@ -1,15 +1,26 @@
 <x-layout>
 
-<h1>Welcome</h1>
+    <h1>Welcome</h1>
 
 
-<div>
-    <a href="{{ route('register') }}">Register</a>
-</div>
+    <div>
+        @auth
+            Hi {{ Auth::user()->name }}
 
-<div>
-    <a href="{{ route('login') }}">Login</a>
-</div>
+            <a href="{{ route('dashboard') }}">Dashboard</a>
+
+            <a href="{{ route('logout') }}"
+                onclick="event.preventDefault(); document.getElementById('logout-form').submit();">Logout</a>
+            <form id="logout-form" action="{{ route('logout') }}" method="post" style="display: none">
+                @csrf
+            </form>
+        @else
+            <a href="{{ route('register') }}">Register</a> or
+            <a href="{{ route('login') }}">Login</a>
+            @endauth
+        </div>
 
 
-</x-layout>q
+
+
+    </x-layout>
